@@ -9,6 +9,12 @@ import { CardapioComponent } from './paginas/cardapio/cardapio.component';
 import { CarrinhoComponent } from './paginas/carrinho/carrinho.component';
 import { PagamentoComponent } from './paginas/pagamento/pagamento.component';
 import { SenhaBalcaoComponent } from './paginas/senha-balcao/senha-balcao.component';
+import { MatIconModule } from '@angular/material/icon';
+import { MatButtonModule } from '@angular/material/button';
+import { MatCardModule } from '@angular/material/card';
+import { HttpClientModule } from '@angular/common/http';
+import { MatSnackBarModule } from '@angular/material/snack-bar';
+
 
 @NgModule({
   declarations: [
@@ -17,14 +23,19 @@ import { SenhaBalcaoComponent } from './paginas/senha-balcao/senha-balcao.compon
     CardapioComponent,
     CarrinhoComponent,
     PagamentoComponent,
-    SenhaBalcaoComponent
+    SenhaBalcaoComponent,
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
-    BrowserAnimationsModule
+    BrowserAnimationsModule,
+    MatIconModule,
+    MatButtonModule,
+    MatCardModule,
+    HttpClientModule,
+    MatSnackBarModule,
   ],
   providers: [],
-  bootstrap: [AppComponent]
+  bootstrap: [AppComponent],
 })
-export class AppModule { }
+export class AppModule {}

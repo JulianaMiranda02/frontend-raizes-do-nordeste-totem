@@ -1,0 +1,82 @@
+.container {
+  width: 800px;
+  margin: auto;
+  max-width: 100%;
+  padding: 20px;
+}
+
+.container-produtos {
+  display: flex;
+  gap: 40px;
+}
+
+.produto {
+  width: 380px;
+  height: 300px;
+}
+
+.categorias {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: nowrap;
+  margin: 30px 0;
+  width: 100%;
+}
+
+.categorias button {
+  min-width: 0;
+  flex: 1;
+  font-size: 15px;
+  padding: 0 4px;
+  border-radius: 12px;
+  
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px;
+  padding: 20px;
+}
+
+.card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+}
+
+mat-card-actions {
+  padding: 0 16px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: auto;
+}
+
+mat-card-actions > button {
+  width: 100%;
+}
+
+.linha-resumo {
+  padding: 10px 0;
+  border-top: 2px solid #ccc;
+  width: 100%;
+}
+
+.botoes-rodape {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-bottom: 20px;
+}
+ 
+.botao-carrinho{
+    width: 250px;
+     max-width: 55%;
+     min-width: 0;
+    
+}
