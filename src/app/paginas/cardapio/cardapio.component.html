@@ -42,11 +42,13 @@
         </mat-card-content>
 
         <mat-card-actions>
+
           <div class="quantidade">
             <span>Qtd:</span>
             <button mat-icon-button type="button" (click)="clicouBotaoRemover(produto.id)">
               <mat-icon>remove</mat-icon>
             </button>
+            
             <span class="valor">
               {{mostrarQuantidadeProduto(produto.id)}}
             </span>
@@ -56,6 +58,7 @@
             </button>
           </div>
         </mat-card-actions>
+
       </mat-card>
     </div>
 
@@ -63,8 +66,11 @@
   <div class="linha-resumo"></div>
 
   <div class="botoes-rodape">
-  <button mat-raised-button color="primary">Cancelar</button>
-  <button mat-button  class="botao-carrinho" (click)="irParaCarrinho()">Ver carrinho ({{ carrinhoService.quantidadeItens }})</button>
-</div>
+    <button mat-raised-button color="primary" (click)="cancelar()">Cancelar</button>
+
+    <button mat-button class="botao-carrinho" (click)="irParaCarrinho()">Ver carrinho ({{
+      carrinhoService.quantidadeItens }})</button>
+
+  </div>
 
 </div>

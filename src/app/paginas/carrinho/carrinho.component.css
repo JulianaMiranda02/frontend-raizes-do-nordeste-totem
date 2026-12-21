@@ -1,0 +1,155 @@
+.container {
+  width: 800px;
+  margin: auto;
+  max-width: 100%;
+  padding: 20px;
+}
+
+.conteudo-cardapio {
+  width: 100%;
+  min-width: 0;
+}
+
+.lista-carrinho {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+/* Imagem */
+.imagem-produto {
+  width: 55px;
+  height: 55px;
+  object-fit: cover;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+/* Informações */
+.informacoes-produto {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  gap: 4px;
+  font-size: 12px;
+}
+
+.informacoes-produto strong {
+  font-weight: 500;
+}
+
+/* Quantidade arredondada */
+.quantidade {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.quantidade .valor {
+  min-width: 50px;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #ddd;
+  border-radius: 20px;
+  background-color: white;
+  font-size: 13px;
+}
+
+.quantidade button {
+  color: #222;
+}
+
+/* Resumo do carrinho */
+.resumo-carrinho {
+  display: flex;
+  flex-direction: column;
+  margin: 12px 4px;
+}
+
+.linha-resumo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+}
+
+.linha-resumo.total {
+  border-top: 1px solid #ccc;
+  border-bottom: 1px solid #ccc;
+  font-size: 16px;
+}
+
+/* Campo de cupom e botão lado a lado */
+.cupom-container {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  margin-top: 20px;
+}
+
+.btn-aplicar-cupom {
+  height: 40px;
+  margin-top: -20px;
+  white-space: nowrap;
+}
+
+.campo-cupom input {
+  font-size: 16px;
+}
+
+.produto-linha {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 15px 0;
+  border-bottom: 1px solid #ccc;
+}
+
+/* Preço */
+.preco-produto {
+  font-size: 12px;
+  min-width: 65px;
+  text-align: center;
+}
+
+.linha-cupom {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+}
+
+.acoes-carrinho {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.opcoes-de-recebimento {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+}
+
+.acoes-botoes {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 20px;
+  width: 100%;
+   box-sizing: border-box;
+}
+
+.btn-pagar{
+  width: 150px;
+    height: 48px;
+}

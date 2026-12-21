@@ -1,1 +1,153 @@
-<p>carrinho works!</p>
+<div class="container">
+    <div class="conteudo-cardapio">
+        <h1>Resumo da compra:</h1>
+
+        <!-- Mensagem quando não existem produtos -->
+        <p *ngIf="produtosCarrinho.length === 0">
+            Seu carrinho está vazio.
+        </p>
+
+        <!-- Lista de produtos adicionados ao carrinho -->
+        <div class="lista-carrinho" *ngIf="produtosCarrinho.length > 0">
+
+            <div class="produto-linha" *ngFor="let produto of produtosCarrinho">
+
+                <!-- Imagem -->
+                <img class="imagem-produto" [src]="produto.link_imagem" [alt]="produto.nome">
+
+                <!-- Informações do produto -->
+                <div class="informacoes-produto">
+                    <strong>{{ produto.nome }}</strong>
+
+                    <span>{{ produto.categoria }}</span>
+
+                </div>
+
+                <span class="preco-produto">
+                    R$ {{ produto.preco | number:'1.2-2' }}
+                </span>
+
+                <!-- Controle de quantidade -->
+                <div class="quantidade">
+
+                    <button mat-icon-button type="button" (click)="clicouBotaoRemover(produto.id)">
+                        <mat-icon>remove</mat-icon>
+                    </button>
+
+                    <span class="valor">
+                        {{ mostrarQuantidadeProduto(produto.id) }}
+                    </span>
+
+                    <button mat-icon-button type="button" (click)="clicouBotaoAdicionar(
+                    produto.id,
+                    produto.categoria,
+                    produto.link_imagem,
+                    produto.nome,
+                    produto.preco
+                )">
+                        <mat-icon>add</mat-icon>
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Resumo do carrinho -->
+        <div class="resumo-carrinho" *ngIf="produtosCarrinho.length > 0">
+
+
+            <div class="linha-resumo">
+                <span>Qtd de produtos:</span>
+
+                <strong>{{ calcularQuantidadeTotal() }}</strong>
+            </div>
+
+            <mat-divider></mat-divider>
+
+            <!-- Cupom -->
+            <div class="linha-cupom">
+
+                <mat-form-field appearance="fill" class="campo-cupom">
+                    <mat-label>Código do cupom</mat-label>
+                    <input matInput type="text" [(ngModel)]="codigoCupom">
+                </mat-form-field>
+
+                <button mat-raised-button color="primary" class="btn-aplicar-cupom" (click)="aplicarCupom()">
+                    Aplicar
+                </button>
+
+                <mat-icon class="icone-cupom" (click)="abrirCupons()">sell</mat-icon>
+
+            </div>
+
+
+            <p *ngIf="mensagemCupom" [ngClass]="{'sucesso-cupom': cupomAplicado,'erro-cupom': !cupomAplicado}">
+                {{ mensagemCupom }}
+            </p>
+
+            <!-- Desconto -->
+            <div class="linha-resumo">
+                <span>Desconto:</span>
+                <span> R$ {{ desconto | number:'1.2-2' }} </span>
+            </div>
+
+            <mat-divider></mat-divider>
+
+            <!-- Total -->
+            <div class="linha-resumo total">
+                <strong>Total a Pagar:</strong>
+
+                <strong>
+                    R$ {{ calcularTotal() | number:'1.2-2' }}
+                </strong>
+            </div>
+            <mat-divider></mat-divider>
+
+            <!-- Excluir -->
+            <div class="acoes-carrinho">
+                <button mat-icon-button type="button" (click)="limparCarrinho()" color="primary">
+                    <mat-icon>delete</mat-icon>
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+     <!-- Consumo -->
+    <div class="consumo" *ngIf="produtosCarrinho.length > 0">
+
+        <h3>Como deseja consumir seu pedido?</h3>
+
+        <mat-radio-group
+            [(ngModel)]="tipoRecebimento"
+            class="opcoes-de-recebimento">
+
+            <mat-card class="opcao-consumo">
+                <mat-card-header>
+                    <mat-radio-button value="comer">
+                        Comer aqui
+                    </mat-radio-button>
+                </mat-card-header>
+            </mat-card>
+
+            <mat-card class="opcao-consumo">
+                <mat-card-header>
+                    <mat-radio-button value="viagem">
+                        Para viagem
+                    </mat-radio-button>
+                </mat-card-header>
+            </mat-card>
+
+        </mat-radio-group>
+
+    </div>
+
+    <div class="acoes-botoes">
+         <button mat-raised-button color="accent">Cardápio</button>
+          <button mat-raised-button color="primary" class="btn-pagar" [disabled]="produtosCarrinho.length === 0">Pagar</button>
+    </div>
+
+</div>
