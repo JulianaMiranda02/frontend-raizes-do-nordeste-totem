@@ -78,8 +78,6 @@
                     Aplicar
                 </button>
 
-                <mat-icon class="icone-cupom" (click)="abrirCupons()">sell</mat-icon>
-
             </div>
 
 
@@ -146,7 +144,7 @@
     </div>
 
     <div class="acoes-botoes">
-         <button mat-raised-button color="accent">Cardápio</button>
+         <button mat-raised-button color="accent" (click)="irParaCardapio()">Cardápio</button>
           <button mat-raised-button color="primary" class="btn-pagar" [disabled]="produtosCarrinho.length === 0">Pagar</button>
     </div>
 

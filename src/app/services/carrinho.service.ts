@@ -12,7 +12,9 @@ export class CarrinhoService {
   // Forma de consumo: Comer aqui ou Para viagem
   tipoConsumo: string = '';
 
-  constructor() { }
+  constructor() { 
+    
+  }
 
   // Define como o cliente deseja consumir
   definirConsumo(tipo: string) {

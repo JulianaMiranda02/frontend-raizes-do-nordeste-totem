@@ -19,7 +19,6 @@ import { FormsModule } from '@angular/forms';
 import { MatDividerModule } from '@angular/material/divider';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
-import { ModalCuponsComponent } from './paginas/modal-cupons/modal-cupons.component';
 import { MatDialogModule } from '@angular/material/dialog';
 
 @NgModule({
@@ -30,7 +29,7 @@ import { MatDialogModule } from '@angular/material/dialog';
     CarrinhoComponent,
     PagamentoComponent,
     SenhaBalcaoComponent,
-    ModalCuponsComponent,
+  
   ],
   imports: [
     BrowserModule,

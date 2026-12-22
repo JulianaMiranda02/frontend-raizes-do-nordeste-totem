@@ -3,7 +3,6 @@ import { Router } from '@angular/router';
 import { CarrinhoService } from '../../services/carrinho.service';
 import { Produto } from '../../models/produto';
 import { MatDialog } from '@angular/material/dialog';
-import { ModalCuponsComponent } from '../modal-cupons/modal-cupons.component';
 
 @Component({
   selector: 'app-carrinho',
@@ -119,26 +118,7 @@ const codigo = this.codigoCupom.trim().toUpperCase();
     0
   );
 
-  if (codigo === 'NORDESTE10') {
-
-    this.desconto = subtotal * 0.10;
-
-  } else if (codigo === 'RAIZES15') {
-
-    this.desconto = subtotal * 0.15;
-
-  } else if (codigo === 'BEMVINDO5') {
-
-    this.desconto = 5;
-
-  } else {
-
-    this.mensagemCupom = 'Cupom inválido.';
-    this.cupomAplicado = false;
-    this.desconto = 0;
-    return;
-
-  }
+  
 
   this.codigoCupom = codigo;
   this.mensagemCupom = 'Cupom aplicado com sucesso!';
@@ -147,22 +127,14 @@ const codigo = this.codigoCupom.trim().toUpperCase();
 }
   
 
-//abre uma caixa de modal com cupons disponivel
-abrirCupons() {
 
-  const dialogRef = this.dialog.open(ModalCuponsComponent, {
-    width: '500px',
-    disableClose: false
-  });
-
-  dialogRef.afterClosed().subscribe(codigo => {
-
-    if (codigo) {
-      this.codigoCupom = codigo;
-    }
-
-  });
-
+// Ao clicar no botão cardápio volta para tela de cardápio
+irParaCardapio() {
+  this.router.navigate(['/cardapio']);
 }
 
 }
+
+// Arrumar parte desconto fazer apenas uma simulação
+//Incluir o botão flutuante no cardapio fab angular material usar os componentes
+//Na parte de pagamento fazer uma simulação visual, não ira direcionar para ambiente externo tem continuar na aplicação...
