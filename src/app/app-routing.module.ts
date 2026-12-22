@@ -11,7 +11,7 @@ const routes: Routes = [
   { path: 'inicio', component: InicioComponent },
   { path: 'cardapio', component: CardapioComponent },
   { path: 'carrinho', component: CarrinhoComponent },
-  { path: 'checkout', component: PagamentoComponent },
+  { path: 'pagamento', component: PagamentoComponent },
   { path: 'senha-balcao', component: SenhaBalcaoComponent },
 ];
 

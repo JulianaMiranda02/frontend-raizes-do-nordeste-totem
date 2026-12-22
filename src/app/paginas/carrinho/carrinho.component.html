@@ -124,19 +124,15 @@
             class="opcoes-de-recebimento">
 
             <mat-card class="opcao-consumo">
-                <mat-card-header>
                     <mat-radio-button value="comer">
                         Comer aqui
                     </mat-radio-button>
-                </mat-card-header>
             </mat-card>
 
             <mat-card class="opcao-consumo">
-                <mat-card-header>
                     <mat-radio-button value="viagem">
                         Para viagem
                     </mat-radio-button>
-                </mat-card-header>
             </mat-card>
 
         </mat-radio-group>
@@ -145,7 +141,7 @@
 
     <div class="acoes-botoes">
          <button mat-raised-button color="accent" (click)="irParaCardapio()">Cardápio</button>
-          <button mat-raised-button color="primary" class="btn-pagar" [disabled]="produtosCarrinho.length === 0">Pagar</button>
+          <button mat-raised-button color="primary" class="btn-pagar" [disabled]="produtosCarrinho.length === 0" (click)="pagar()">Pagar</button>
     </div>
 
 </div>

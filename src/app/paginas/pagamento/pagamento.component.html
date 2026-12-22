@@ -1,1 +1,61 @@
-<p>pagamento works!</p>
+<div class="container">
+
+    <div class="cabecalho">
+        <h1>Pagamento</h1>
+        <strong>R$ {{ carrinhoService.total | number:'1.2-2' }}</strong>
+    </div>
+
+    <div class="linha-resumo"></div>
+
+    <!-- Escolha de pagamento -->
+    <div class="conteudo">
+        <h2>Escolha como pagar:</h2>
+
+
+        <div class="opcoes-pagamento">
+
+
+            <button mat-raised-button color="primary" (click)="selecionarPagamento('pix')">Pix QR Code</button>
+            <button mat-raised-button color="primary" (click)="selecionarPagamento('cartao')">Cartão</button>
+
+        </div>
+
+        <!-- Pagamento Pix -->
+        <div class="conteudo-pagamento" *ngIf="formaPagamento === 'pix'">
+
+            <h3>Escaneie o QR Code</h3>
+
+            <div class="qr-code">
+                <mat-icon>qr_code_2</mat-icon>
+            </div>
+
+            <div class="contador">
+                <p>Tempo restante para confirmação:</p>
+                <strong>00:{{ tempoRestante | number:'2.0' }}</strong>
+            </div>
+
+        </div>
+
+        <!-- Pagamento Cartão -->
+        <div class="conteudo-pagamento" *ngIf="formaPagamento === 'cartao'">
+
+            <h3>Insira seu cartão na maquininha</h3>
+
+            <mat-icon class="icone-cartao">credit_card</mat-icon>
+
+        </div>
+
+
+        <!-- Valor -->
+        <div class="valor-total">
+            <strong>Valor: R$ {{ carrinhoService.total | number:'1.2-2' }}</strong>
+        </div>
+    </div>
+    <!-- Botão cancelar -->
+    <div class="acoes">
+        <button mat-raised-button color="primary" (click)="cancelar()">
+            Cancelar
+        </button>
+    </div>
+
+</div>

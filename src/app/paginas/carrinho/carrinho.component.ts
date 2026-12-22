@@ -151,8 +151,12 @@ export class CarrinhoComponent implements OnInit {
   irParaCardapio() {
     this.router.navigate(['/cardapio']);
   }
+
+  pagar() {
+    this.router.navigate(['/pagamento']);
+  }
 }
 
-// Arrumar parte desconto fazer apenas uma simulação
-//Incluir o botão flutuante no cardapio fab angular material usar os componentes
-//Na parte de pagamento fazer uma simulação visual, não ira direcionar para ambiente externo tem continuar na aplicação...
+
+
+
