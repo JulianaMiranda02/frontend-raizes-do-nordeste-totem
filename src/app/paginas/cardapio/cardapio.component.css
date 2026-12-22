@@ -31,7 +31,6 @@
   font-size: 15px;
   padding: 0 4px;
   border-radius: 12px;
-  
 }
 
 .cards {
@@ -89,10 +88,20 @@ mat-card-actions > button {
   width: 100%;
   margin-bottom: 20px;
 }
- 
-.botao-carrinho{
-    width: 250px;
-     max-width: 55%;
-     min-width: 0;
-    
+
+.botao-carrinho {
+  width: 250px;
+  max-width: 55%;
+  min-width: 0;
+}
+
+.area-produtos {
+  display: flex;
+  flex-direction: row-reverse;
+}
+
+.botao-flutuante {
+  position: fixed;
+  top: 50%;
+  opacity: 0.8;
 }

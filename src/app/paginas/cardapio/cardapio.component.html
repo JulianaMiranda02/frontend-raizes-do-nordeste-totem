@@ -26,43 +26,52 @@
     </button>
   </div>
 
-  <div class="container-produtos">
-    <p *ngIf="carregando">Carregando produtos...</p>
-    <p *ngIf="erro"> {{ erro }} </p>
+  <div class="area-produtos">
+    <div class="container-produtos">
+      <p *ngIf="carregando">Carregando produtos...</p>
+      <p *ngIf="erro"> {{ erro }} </p>
 
-    <div class="cards" *ngIf="!carregando && !erro">
-      <mat-card class="card" *ngFor="let produto of produtos_filtro">
-        <img mat-card-image [src]="produto.link_imagem" [alt]="produto.nome">
-        <mat-card-content>
-          <mat-card-title class="titulo-produto">{{produto.nome}}</mat-card-title>
-          <p>
-            {{produto.categoria}}
-          </p>
-          <p>R$ {{ produto.preco }}</p>
-        </mat-card-content>
+      <div class="cards" *ngIf="!carregando && !erro">
+        <mat-card class="card" *ngFor="let produto of produtos_filtro">
+          <img mat-card-image [src]="produto.link_imagem" [alt]="produto.nome">
+          <mat-card-content>
+            <mat-card-title class="titulo-produto">{{produto.nome}}</mat-card-title>
+            <p>
+              {{produto.categoria}}
+            </p>
+            <p>R$ {{ produto.preco }}</p>
+          </mat-card-content>
 
-        <mat-card-actions>
+          <mat-card-actions>
 
-          <div class="quantidade">
-            <span>Qtd:</span>
-            <button mat-icon-button type="button" (click)="clicouBotaoRemover(produto.id)">
-              <mat-icon>remove</mat-icon>
-            </button>
-            
-            <span class="valor">
-              {{mostrarQuantidadeProduto(produto.id)}}
-            </span>
-            <button mat-icon-button type="button"
-              (click)="clicouBotaoAdicionar(produto.id,  produto.categoria,  produto.link_imagem,  produto.nome,   produto.preco)">
-              <mat-icon>add</mat-icon>
-            </button>
-          </div>
-        </mat-card-actions>
+            <div class="quantidade">
+              <span>Qtd:</span>
+              <button mat-icon-button type="button" (click)="clicouBotaoRemover(produto.id)">
+                <mat-icon>remove</mat-icon>
+              </button>
 
-      </mat-card>
+              <span class="valor">
+                {{mostrarQuantidadeProduto(produto.id)}}
+              </span>
+              <button mat-icon-button type="button"
+                (click)="clicouBotaoAdicionar(produto.id,  produto.categoria,  produto.link_imagem,  produto.nome,   produto.preco)">
+                <mat-icon>add</mat-icon>
+              </button>
+            </div>
+          </mat-card-actions>
+
+        </mat-card>
+      </div>
     </div>
 
+    <!-- Botão da seta fica aqui -->
+    <div class="botao-flutuante">
+      <button mat-fab color="primary" aria-label="Ir para baixo" (click)="irParaFinal()">
+        <mat-icon>arrow_downward</mat-icon>
+      </button>
+    </div>
   </div>
+
   <div class="linha-resumo"></div>
 
   <div class="botoes-rodape">

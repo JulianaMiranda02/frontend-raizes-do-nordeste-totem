@@ -108,4 +108,12 @@ export class CardapioComponent implements OnInit {
   cancelar() {
   this.router.navigate(['/inicio']);
 }
+
+//Ao clicar no botão de seta vai para final da pagina
+irParaFinal() {
+  window.scrollTo({
+    top: document.body.scrollHeight,
+    behavior: 'smooth'
+  });
+}
 }
