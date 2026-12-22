@@ -81,7 +81,7 @@
             </div>
 
 
-            <p *ngIf="mensagemCupom" [ngClass]="{'sucesso-cupom': cupomAplicado,'erro-cupom': !cupomAplicado}">
+            <p *ngIf="mensagemCupom" [ngClass]="{'sucesso-cupom': cupomValido,'erro-cupom': !cupomValido}">
                 {{ mensagemCupom }}
             </p>
 

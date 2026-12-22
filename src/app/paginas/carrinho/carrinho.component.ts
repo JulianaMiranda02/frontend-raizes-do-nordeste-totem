@@ -10,13 +10,13 @@ import { MatDialog } from '@angular/material/dialog';
   styleUrls: ['./carrinho.component.css'],
 })
 export class CarrinhoComponent implements OnInit {
-
   tipoRecebimento: string = '';
 
   codigoCupom: string = '';
   mensagemCupom: string = '';
-  cupomAplicado: boolean = false;
   desconto: number = 0;
+  cupomAplicado: string = '';
+  cupomValido: boolean = false;
 
   produtosCarrinho: Produto[] = [];
 
@@ -87,52 +87,70 @@ export class CarrinhoComponent implements OnInit {
 
   // Calcula o valor total dos produtos no carrinho e aplica desconto
   calcularTotal(): number {
-
-    const subtotal =  this.carrinhoService.carrinho.reduce(
-      (total, produto) => total + produto.preco,
-      0
-    );
-
-     return Math.max(0, subtotal - this.desconto);
+    return Math.max(0, this.carrinhoService.subtotal - this.desconto);
   }
 
   // Função para limpar todos os produtos
   limparCarrinho(): void {
     this.carrinhoService.limparCarrinho();
+    this.desconto = 0;
+    this.codigoCupom = '';
+    this.mensagemCupom = '';
+    this.cupomAplicado = '';
+    this.cupomValido = false;
+
     this.atualizarCarrinho();
   }
 
+  // Aplicar cupom de desconto
   aplicarCupom() {
+    const codigo = this.codigoCupom.trim().toUpperCase();
 
-const codigo = this.codigoCupom.trim().toUpperCase();
+    // Verifica se o usuário deixou o campo vazio
+    if (codigo === '') {
+      this.mensagemCupom = 'Digite um código de cupom.';
+      this.cupomValido = false;
+      return;
+    }
 
-  if (!codigo) {
-    this.mensagemCupom = 'Digite um código de cupom.';
-    this.cupomAplicado = false;
-    this.desconto = 0;
-    return;
+    // Verifica se o cupom digitado já está aplicado
+    if (codigo === this.cupomAplicado) {
+      this.mensagemCupom = 'Esse cupom já está aplicado!';
+      this.cupomValido = true;
+      return;
+    }
+
+    // Verifica se o código digitado é RAIZES10
+    // Aplica 10% de desconto sobre o subtotal da compra
+    if (codigo === 'RAIZES10') {
+      this.desconto = this.carrinhoService.subtotal * 0.1;
+      this.cupomAplicado = codigo;
+      this.cupomValido = true;
+      this.mensagemCupom = 'Cupom aplicado! Você ganhou 10% de desconto.';
+
+      // Verifica se o código digitado é NORDESTE5
+      // Aplica R$ 5,00 de desconto na compra
+    } else if (codigo === 'NORDESTE5') {
+      this.desconto = Math.min(5, this.carrinhoService.subtotal);
+      this.cupomAplicado = codigo;
+      this.cupomValido = true;
+      this.mensagemCupom = 'Cupom aplicado! Você ganhou R$ 5,00 de desconto.';
+    
+    // Caso o código não corresponda a nenhum cupom disponível
+    } else {
+      this.mensagemCupom = 'Cupom inválido! Digite novamente um código válido.';
+      this.cupomValido = false;
+      return;
+    }
+    
+ // Limpa o campo depois que um cupom válido é aplicado
+    this.codigoCupom = '';
   }
 
-  const subtotal = this.carrinhoService.carrinho.reduce(
-    (total, produto) => total + produto.preco,
-    0
-  );
-
-  
-
-  this.codigoCupom = codigo;
-  this.mensagemCupom = 'Cupom aplicado com sucesso!';
-  this.cupomAplicado = true;
-
-}
-  
-
-
-// Ao clicar no botão cardápio volta para tela de cardápio
-irParaCardapio() {
-  this.router.navigate(['/cardapio']);
-}
-
+  // Volta para o cardápio
+  irParaCardapio() {
+    this.router.navigate(['/cardapio']);
+  }
 }
 
 // Arrumar parte desconto fazer apenas uma simulação
