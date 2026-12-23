@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { CarrinhoService } from '../../services/carrinho.service';
 import { Produto } from '../../models/produto';
 import { MatDialog } from '@angular/material/dialog';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
 @Component({
   selector: 'app-carrinho',
@@ -24,6 +25,7 @@ export class CarrinhoComponent implements OnInit {
     private carrinhoService: CarrinhoService,
     private router: Router,
     public dialog: MatDialog,
+    private snackBar: MatSnackBar
   ) {}
 
   ngOnInit(): void {
@@ -135,15 +137,15 @@ export class CarrinhoComponent implements OnInit {
       this.cupomAplicado = codigo;
       this.cupomValido = true;
       this.mensagemCupom = 'Cupom aplicado! Você ganhou R$ 5,00 de desconto.';
-    
-    // Caso o código não corresponda a nenhum cupom disponível
+
+      // Caso o código não corresponda a nenhum cupom disponível
     } else {
       this.mensagemCupom = 'Cupom inválido! Digite novamente um código válido.';
       this.cupomValido = false;
       return;
     }
-    
- // Limpa o campo depois que um cupom válido é aplicado
+
+    // Limpa o campo depois que um cupom válido é aplicado
     this.codigoCupom = '';
   }
 
@@ -153,10 +155,24 @@ export class CarrinhoComponent implements OnInit {
   }
 
   pagar() {
+    // Exibe uma mensagem caso não tenha escolhido
+    if (!this.tipoRecebimento) {
+    this.snackBar.open(
+      'Escolha como deseja consumir seu pedido!',
+      'Fechar',
+      {
+        duration: 3000,
+        horizontalPosition: 'center',
+        verticalPosition: 'bottom'
+      }
+    );
+
+    return;
+  }
+
+    this.carrinhoService.tipoConsumo =
+      this.tipoRecebimento === 'comer' ? 'Comer aqui' : 'Para viagem';
+
     this.router.navigate(['/pagamento']);
   }
 }
-
-
-
-

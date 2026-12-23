@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { CarrinhoService } from 'src/app/services/carrinho.service';
 
 @Component({
   selector: 'app-senha-balcao',
@@ -6,5 +7,9 @@ import { Component } from '@angular/core';
   styleUrls: ['./senha-balcao.component.css']
 })
 export class SenhaBalcaoComponent {
+
+  constructor(
+    public carrinhoService: CarrinhoService
+  ) {}
 
 }
