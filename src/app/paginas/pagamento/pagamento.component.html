@@ -15,8 +15,8 @@
         <div class="opcoes-pagamento">
 
 
-            <button mat-raised-button color="primary" (click)="selecionarPagamento('pix')">Pix QR Code</button>
-            <button mat-raised-button color="primary" (click)="selecionarPagamento('cartao')">Cartão</button>
+            <button mat-raised-button [class.selecionado]="formaPagamento === 'pix'" (click)="selecionarPagamento('pix')">Pix QR Code</button>
+            <button mat-raised-button [class.selecionado]="formaPagamento === 'cartao'" (click)="selecionarPagamento('cartao')">Cartão</button>
 
         </div>
 
@@ -42,6 +42,11 @@
             <h3>Insira seu cartão na maquininha</h3>
 
             <mat-icon class="icone-cartao">credit_card</mat-icon>
+
+            <div class="contador">
+                <p>Tempo restante:</p>
+                <strong>00:{{ tempoRestante | number:'2.0' }}</strong>
+            </div>
 
         </div>
 

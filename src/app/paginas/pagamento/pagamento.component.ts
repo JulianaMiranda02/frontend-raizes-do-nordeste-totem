@@ -1,4 +1,4 @@
-import { Component, OnInit, OnDestroy  } from '@angular/core';
+import { Component, OnDestroy } from '@angular/core';
 import { Router } from '@angular/router';
 import { CarrinhoService } from 'src/app/services/carrinho.service';
 
@@ -7,30 +7,24 @@ import { CarrinhoService } from 'src/app/services/carrinho.service';
   templateUrl: './pagamento.component.html',
   styleUrls: ['./pagamento.component.css'],
 })
-export class PagamentoComponent implements OnInit, OnDestroy {
+export class PagamentoComponent implements OnDestroy {
   constructor(
     private router: Router,
     public carrinhoService: CarrinhoService,
   ) {}
 
-  formaPagamento: string = 'pix';
+  formaPagamento: string = '';
 
   tempoRestante: number = 15;
   intervalo: any;
-
-  ngOnInit() {
-    this.iniciarContagem();
-  }
 
   selecionarPagamento(forma: string) {
     this.formaPagamento = forma;
 
     clearInterval(this.intervalo);
 
-    if (forma === 'pix') {
-      this.tempoRestante = 15;
-      this.iniciarContagem();
-    }
+    this.tempoRestante = 15;
+    this.iniciarContagem();
   }
 
   iniciarContagem() {
@@ -45,11 +39,14 @@ export class PagamentoComponent implements OnInit, OnDestroy {
   }
 
   cancelar() {
+    // Limpa todos os itens do carrinho
+    this.carrinhoService.limparCarrinho();
+
     clearInterval(this.intervalo);
     this.router.navigate(['/inicio']);
   }
 
-   ngOnDestroy() {
+  ngOnDestroy() {
     clearInterval(this.intervalo);
   }
 }

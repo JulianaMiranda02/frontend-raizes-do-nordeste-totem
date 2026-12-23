@@ -1,0 +1,54 @@
+.container {
+  width: 800px;
+  margin: auto;
+  max-width: 100%;
+  padding: 20px;
+}
+
+.cabecalho {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+}
+
+.linha-resumo {
+  border-top: 1px solid #ccc;
+}
+
+.conteudo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 65px 20px;
+}
+
+.conteudo h2 {
+  margin-bottom: 35px;
+}
+
+.texto {
+  width: 350px;
+  max-width: 100%;
+  border: 2px solid #ccc;
+  padding: 30px;
+  text-align: center;
+  border-radius: 10px;
+}
+
+.senha {
+  font-size: 55px;
+  font-weight: bold;
+  margin: 5px 0 20px;
+}
+
+.tipo-consumo {
+  font-size: 25px;
+  margin-bottom: 20px;
+  padding-top: 20px;
+}
+
+.orientacao {
+  line-height: 1.5;
+  text-align: left;
+  margin: 0;
+}

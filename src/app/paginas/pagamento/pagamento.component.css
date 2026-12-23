@@ -18,12 +18,27 @@
 .opcoes-pagamento button {
   min-width: 140px;
   height: 45px;
+  background-color: #e0e0e0;
+  color: #333;
+  transition: background-color 0.2s ease;
+}
+
+/* Botão selecionado */
+.opcoes-pagamento button.selecionado {
+  background-color: #263b91 !important;
+  color: white !important;
+}
+
+/* Efeito ao passar o mouse */
+.opcoes-pagamento button:hover {
+  filter: brightness(0.95);
 }
 
 .cabecalho {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  padding: 10px;
 }
 
 h2 {
@@ -78,6 +93,6 @@ h2 {
 }
 
 .contador {
-    margin-top: 20px;
-    text-align: center;
+  margin-top: 20px;
+  text-align: center;
 }
