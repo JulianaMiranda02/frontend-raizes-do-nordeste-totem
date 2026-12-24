@@ -1,3 +1,4 @@
+/* Container principal: define a largura e centraliza o conteúdo */
 .container {
   width: 800px;
   margin: auto;
@@ -5,16 +6,19 @@
   padding: 20px;
 }
 
+/* Organiza a área onde os produtos são exibidos */
 .container-produtos {
   display: flex;
   gap: 40px;
 }
 
+/* Define as dimensões do produto */
 .produto {
   width: 380px;
   height: 300px;
 }
 
+/* Organiza os botões de categorias na horizontal */
 .categorias {
   display: flex;
   justify-content: center;
@@ -25,6 +29,7 @@
   width: 100%;
 }
 
+/* Define o tamanho e a aparência dos botões de categorias */
 .categorias button {
   min-width: 0;
   flex: 1;
@@ -33,6 +38,7 @@
   border-radius: 12px;
 }
 
+/* Organiza os cards dos produtos em duas colunas */
 .cards {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -40,6 +46,7 @@
   padding: 20px;
 }
 
+/* Define o tamanho e o ajuste das imagens dos produtos */
 .card img {
   width: 100%;
   height: 180px;
@@ -47,12 +54,14 @@
   display: block;
 }
 
+/* Organiza os controles de quantidade dos produtos */
 .quantidade {
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
+/* Define a aparência do campo que exibe a quantidade selecionada */
 .quantidade .valor {
   min-width: 70px;
   height: 38px;
@@ -63,6 +72,7 @@
   border-radius: 20px;
 }
 
+/* Organiza os botões e o conteúdo da área de ações dos cards */
 mat-card-actions {
   padding: 0 16px 16px 16px;
   display: flex;
@@ -71,16 +81,19 @@ mat-card-actions {
   margin-top: auto;
 }
 
+/* Faz com que os botões ocupem toda a largura disponível */
 mat-card-actions > button {
   width: 100%;
 }
 
+/* Linha de separação entre os produtos e os botões do rodapé */
 .linha-resumo {
   padding: 10px 0;
   border-top: 2px solid #ccc;
   width: 100%;
 }
 
+/* Organiza os botões de cancelar e acessar o carrinho */
 .botoes-rodape {
   display: flex;
   justify-content: space-between;
@@ -89,17 +102,20 @@ mat-card-actions > button {
   margin-bottom: 20px;
 }
 
+/* Define a largura do botão de acesso ao carrinho */
 .botao-carrinho {
   width: 250px;
   max-width: 55%;
   min-width: 0;
 }
 
+/* Organiza a área dos produtos e posiciona os elementos em ordem inversa */
 .area-produtos {
   display: flex;
   flex-direction: row-reverse;
 }
 
+/* Posiciona o botão de seta de forma fixa na tela */
 .botao-flutuante {
   position: fixed;
   top: 85%;

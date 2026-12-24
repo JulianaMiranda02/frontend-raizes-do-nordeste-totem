@@ -101,7 +101,6 @@
                     R$ {{ calcularTotal() | number:'1.2-2' }}
                 </strong>
             </div>
-            <mat-divider></mat-divider>
 
             <!-- Excluir -->
             <div class="acoes-carrinho">
@@ -114,33 +113,35 @@
 
     </div>
 
-     <!-- Consumo -->
+    <!-- Consumo -->
     <div class="consumo" *ngIf="produtosCarrinho.length > 0">
 
         <h3>Como deseja consumir seu pedido?</h3>
 
-        <mat-radio-group
-            [(ngModel)]="tipoRecebimento"
-            class="opcoes-de-recebimento">
+        <mat-radio-group [(ngModel)]="tipoRecebimento" class="opcoes-de-recebimento">
 
             <mat-card class="opcao-consumo">
-                    <mat-radio-button value="comer">
-                        Comer aqui
-                    </mat-radio-button>
+                <mat-radio-button value="comer">
+                    Comer aqui
+                </mat-radio-button>
             </mat-card>
 
             <mat-card class="opcao-consumo">
-                    <mat-radio-button value="viagem">
-                        Para viagem
-                    </mat-radio-button>
+                <mat-radio-button value="viagem">
+                    Para viagem
+                </mat-radio-button>
             </mat-card>
 
         </mat-radio-group>
     </div>
 
-    <div class="acoes-botoes">
-         <button mat-raised-button color="accent" (click)="irParaCardapio()">Cardápio</button>
-          <button mat-raised-button color="primary" class="btn-pagar" [disabled]="produtosCarrinho.length === 0" (click)="pagar()">Pagar</button>
+    <!-- Linha separadora -->
+    <div class="linha-rodape"></div>
+
+    <div class="botoes">
+        <button mat-raised-button color="accent" (click)="irParaCardapio()">Cardápio</button>
+        <button mat-raised-button color="primary" class="btn-pagar" [disabled]="produtosCarrinho.length === 0"
+            (click)="pagar()">Pagar</button>
     </div>
 
 </div>

@@ -1,4 +1,7 @@
+<!-- Container principal da tela de cardápio -->
 <div class="container">
+
+  <!-- Botões para filtrar os produtos por categoria -->
   <div class="categorias">
     <button mat-raised-button [color]="categoriaSelecionada === 'Tapioca' ? 'primary' : undefined"
       (click)="clicouBotaoCategoria('Tapioca')">
@@ -26,15 +29,23 @@
     </button>
   </div>
 
+  <!-- Área responsável pela exibição dos produtos -->
   <div class="area-produtos">
     <div class="container-produtos">
+      <!-- Mensagem exibida enquanto os produtos são carregados da API -->
       <p *ngIf="carregando">Carregando produtos...</p>
+      <!-- Exibe uma mensagem caso ocorra algum erro ao carregar os produtos -->
       <p *ngIf="erro"> {{ erro }} </p>
 
+      <!-- Lista os produtos filtrados, após o carregamento -->
       <div class="cards" *ngIf="!carregando && !erro">
+        <!-- Percorre a lista de produtos para criar os cards -->
         <mat-card class="card" *ngFor="let produto of produtos_filtro">
+          <!-- Imagem do produto -->
           <img mat-card-image [src]="produto.link_imagem" [alt]="produto.nome">
           <mat-card-content>
+
+            <!-- Informações do produto -->
             <mat-card-title class="titulo-produto">{{produto.nome}}</mat-card-title>
             <p>
               {{produto.categoria}}
@@ -43,20 +54,26 @@
           </mat-card-content>
 
           <mat-card-actions>
-
+            <!-- Controles para adicionar ou remover a quantidade do produto -->
             <div class="quantidade">
               <span>Qtd:</span>
+
+              <!-- Diminui a quantidade do produto no carrinho -->
               <button mat-icon-button type="button" (click)="clicouBotaoRemover(produto.id)">
                 <mat-icon>remove</mat-icon>
               </button>
 
+              <!-- Exibe a quantidade selecionada do produto -->
               <span class="valor">
                 {{mostrarQuantidadeProduto(produto.id)}}
               </span>
+
+              <!-- Adiciona uma unidade do produto ao carrinho -->
               <button mat-icon-button type="button"
                 (click)="clicouBotaoAdicionar(produto.id,  produto.categoria,  produto.link_imagem,  produto.nome,   produto.preco)">
                 <mat-icon>add</mat-icon>
               </button>
+
             </div>
           </mat-card-actions>
 
@@ -64,7 +81,7 @@
       </div>
     </div>
 
-    <!-- Botão da seta fica aqui -->
+    <!-- Botão flutuante para navegar até o final da página -->
     <div class="botao-flutuante">
       <button mat-fab color="primary" aria-label="Ir para baixo" (click)="irParaFinal()">
         <mat-icon>arrow_downward</mat-icon>
@@ -72,11 +89,15 @@
     </div>
   </div>
 
+  <!-- Linha de separação entre os produtos e os botões de rodapé -->
   <div class="linha-resumo"></div>
 
+  <!-- Botões de ações do cardápio -->
   <div class="botoes-rodape">
+    <!-- Cancela o pedido e retorna para a tela inicial -->
     <button mat-raised-button color="primary" (click)="cancelar()">Cancelar</button>
 
+    <!-- Navega para o carrinho e exibe a quantidade total de itens adicionados -->
     <button mat-button class="botao-carrinho" (click)="irParaCarrinho()">Ver carrinho ({{
       carrinhoService.quantidadeItens }})</button>
 

@@ -1,22 +1,24 @@
+/* Container principal da página */
 .container {
-  width: 800px;
+  width: 800px; /* Define a largura máxima inicial do conteúdo */
   margin: auto;
-  max-width: 100%;
+  max-width: 100%; /* Impede que o container ultrapasse a largura da tela */
   padding: 20px;
 }
 
 .cabecalho {
-  display: flex;
+  display: flex; /* Utiliza o Flexbox para organizar os elementos */
   align-items: center;
-  padding: 10px;
+  padding: 10px; /* Adiciona espaçamento interno */
 }
 
+/* Linha divisória utilizada para separar as seções */
 .linha-resumo {
   border-top: 2px solid #ccc;
   margin-top: 10px;
 }
 
-
+/* Área principal que contém a senha e as informações do pedido */
 .conteudo {
   display: flex;
   flex-direction: column;
@@ -24,25 +26,28 @@
   padding: 65px 20px;
 }
 
+/* Espaçamento abaixo do título da seção */
 .conteudo h2 {
   margin-bottom: 35px;
 }
 
+/* Caixa que apresenta a senha e as orientações ao cliente */
 .texto {
   width: 350px;
-  max-width: 100%;
-  border: 2px solid #ccc;
-  padding: 30px;
+  max-width: 100%; /* Impede que a caixa ultrapasse o espaço disponível */
+  border: 2px solid #ccc; /* Adiciona uma borda cinza */
+  padding: 30px; /* Adiciona espaçamento interno */
   text-align: center;
-  border-radius: 10px;
+  border-radius: 10px; /* Arredonda os cantos da caixa */
 }
 
 .senha {
-  font-size: 55px;
-  font-weight: bold;
-  margin: 5px 0 20px;
+  font-size: 55px; /* Define o tamanho da fonte */
+  font-weight: bold; /* Deixa a senha em negrito */
+  margin: 5px 0 20px; /* Define os espaçamentos externos */
 }
 
+/* Estilização do tipo de consumo do pedido */
 .tipo-consumo {
   font-size: 25px;
   margin-bottom: 20px;
@@ -50,14 +55,12 @@
 }
 
 .orientacao {
-  line-height: 1.5;
-  text-align: left;
-  margin: 0;
+  line-height: 1.5; /* Define o espaçamento entre as linhas do texto */
+  text-align: left; /* Alinha o texto à esquerda */
+  margin: 0; /* Remove as margens externas */
 }
 
-.acoes-botao{
-   padding: 10px 0;
-   text-align: center;
+.acoes-botao {
+  padding: 10px 0;
+  text-align: center; /* Centraliza o botão horizontalmente */
 }
-
-

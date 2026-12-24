@@ -1,3 +1,4 @@
+/* Container principal: ocupa a altura da tela e centraliza o conteúdo */
 .container {
   min-height: 100vh;
   display: flex;
@@ -7,12 +8,14 @@
   box-sizing: border-box;
 }
 
+/* Define o alinhamento e a largura máxima da área de conteúdo */
 .conteudo {
   text-align: center;
   max-width: 700px;
   width: 100%;
 }
 
+/* Define o tamanho e o ajuste da imagem da logo */
 .logo {
   width: 180px;
   height: 180px;
@@ -20,42 +23,51 @@
   margin-bottom: 20px;
 }
 
+/* Estilização do título principal da tela */
 h2 {
   font-size: 48px;
   margin-bottom: 23px;
   color: #333;
 }
 
+/* Estilização do texto de apresentação */
 p {
   font-size: 23px;
   color: #666;
   margin-bottom: 45px;
 }
 
+/* Define as dimensões e a posição do botão de iniciar */
 .botao-iniciar {
   min-width: 280px;
   min-height: 75px;
   font-size: 23px;
+  position: relative;
 }
 
+/* Posiciona o ícone de seta no lado direito do botão */
 .botao-iniciar mat-icon {
-  margin-left: 12px;
+  margin: 0;
+  position: absolute;
+  right: 20px;
 }
 
-/* Tablet */
+/* Adapta os tamanhos dos elementos para telas de tablet */
 @media (min-width: 768px) and (max-width: 1024px) {
+  /* Ajusta o tamanho do título para tablet */
   h2 {
     font-size: 42px;
   }
 
+  /* Ajusta o tamanho do texto para tablet */
   p {
     font-size: 21px;
   }
 
+  /* Ajusta as dimensões do botão para tablet */
   .botao-iniciar {
     min-width: 300px;
     min-height: 80px;
     font-size: 24px;
   }
 }
-

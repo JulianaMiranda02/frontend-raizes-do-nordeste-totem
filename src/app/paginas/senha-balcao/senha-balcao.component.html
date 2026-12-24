@@ -1,29 +1,37 @@
+<!-- Container principal da tela de confirmação do pedido -->
 <div class="container">
 
     <div>
 
+        <!-- Cabeçalho com a mensagem de confirmação -->
         <div class="cabecalho">
             <h1>Pedido Confirmado</h1>
         </div>
 
+        <!-- Linha divisória para separar as seções -->
         <div class="linha-resumo"></div>
 
+        <!-- Conteúdo principal da confirmação -->
         <div class="conteudo">
 
             <h2>SUA SENHA DO BALCÃO</h2>
 
             <div class="texto">
+                <!-- Exibe a senha gerada para o pedido -->
                 <p class="senha">{{ senha }}</p>
+                <!-- Exibe o tipo de consumo (Comer Aqui ou Para Viagem) -->
                 <p class="tipo-consumo">{{ carrinhoService.tipoConsumo }}</p>
                 <P class="orientacao">Retire o cupom/senha impresso e aguarde sua senha aparecer no painel
                     do balcão.</P>
             </div>
         </div>
-
+        <!-- Linha divisória inferior -->
         <div class="linha-resumo"></div>
     </div>
 
+    <!-- Área destinada às ações disponíveis para o usuário -->
     <div class="acoes-botao">
+        <!-- Botão que chama a função imprimir() ao ser clicado -->
         <button mat-raised-button color="primary" (click)="imprimir()">
             Imprimir
         </button>

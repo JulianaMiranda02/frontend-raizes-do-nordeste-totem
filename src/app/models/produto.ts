@@ -1,5 +1,7 @@
+
+// Interface que define a estrutura de um produto do cardápio
 export interface Produto {
-    id: number;
+    id: number;   // Identificador único do produto
     nome: string;
     preco: number;
     quantidade: number;
