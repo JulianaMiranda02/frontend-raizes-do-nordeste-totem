@@ -13,16 +13,19 @@
             <h2>SUA SENHA DO BALCÃO</h2>
 
             <div class="texto">
-                <p class="senha">R-22</p>
+                <p class="senha">{{ senha }}</p>
                 <p class="tipo-consumo">{{ carrinhoService.tipoConsumo }}</p>
                 <P class="orientacao">Retire o cupom/senha impresso e aguarde sua senha aparecer no painel
                     do balcão.</P>
             </div>
         </div>
+
+        <div class="linha-resumo"></div>
     </div>
 
-    <button mat-raised-button color="primary" (click)="imprimir()">
-        Imprimir
-    </button>
-
+    <div class="acoes-botao">
+        <button mat-raised-button color="primary" (click)="imprimir()">
+            Imprimir
+        </button>
+    </div>
 </div>

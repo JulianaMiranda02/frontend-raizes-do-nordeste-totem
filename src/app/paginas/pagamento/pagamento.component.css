@@ -6,7 +6,8 @@
 }
 
 .linha-resumo {
-  border-top: 1px solid #ccc;
+  border-top: 2px solid #ccc;
+  margin-top: 10px;
 }
 
 .opcoes-pagamento {
@@ -83,7 +84,8 @@ h2 {
 }
 
 .acoes {
-  margin-top: 35px;
+ padding: 10px 0;
+ text-align: center;
 }
 
 .conteudo {
