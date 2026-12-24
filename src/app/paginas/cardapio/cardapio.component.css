@@ -102,6 +102,5 @@ mat-card-actions > button {
 
 .botao-flutuante {
   position: fixed;
-  top: 50%;
-  opacity: 0.8;
+  top: 85%;
 }

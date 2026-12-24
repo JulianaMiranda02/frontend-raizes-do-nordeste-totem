@@ -104,8 +104,9 @@ export class CardapioComponent implements OnInit {
     this.router.navigate(['/carrinho']);
   }
 
-  // Ao clicar no botão cancelar volta para tela inicial
+  // Ao clicar no botão cancelar volta para tela inicial e limpa o carrinho
   cancelar() {
+  this.carrinhoService.limparCarrinho();
   this.router.navigate(['/inicio']);
 }
 
